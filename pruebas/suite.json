@@ -1,0 +1,49 @@
+{
+  "suite_id": "local-three-models-es-v2",
+  "language": "es",
+  "system": "Eres un modelo bajo evaluación. Resuelve la tarea usando solo la información suministrada. Sigue el formato pedido. No uses herramientas ni inventes datos.",
+  "generation": {"temperature": 0, "top_p": 1, "max_tokens": 4096, "primary_reasoning": "xhigh"},
+  "tests": [
+    {
+      "id": "T1-math-reasoning",
+      "title": "Matemática y razonamiento verificable",
+      "weight": 20,
+      "prompt": "Resuelve los tres ejercicios. Devuelve solo JSON válido, sin Markdown, con claves A, B y C. A debe incluir x, y, ganancia y uso de cada recurso.\nA) Una fábrica produce X e Y. X gana 5 unidades, usa 2 horas de diseño y 4 de montaje. Y gana 4, usa 3 horas de diseño y 1 de montaje. Hay 29 horas de diseño y 33 de montaje. Encuentra la combinación entera no negativa de ganancia máxima.\nB) Completa la secuencia 1, 4, 10, 20, 35, ?.\nC) Una bolsa tiene 3 fichas azules y 4 rojas. Se extraen dos sin reemplazo. Da como fracción irreducible la probabilidad de que ambas sean azules."
+    },
+    {
+      "id": "T2-code-debug",
+      "title": "Depuración y programación",
+      "weight": 20,
+      "prompt": "Corrige la función Python. Debe devolver la mediana superior de cada ventana final de hasta `window` elementos, incluyendo el elemento actual. La mediana superior de una lista ordenada de longitud par es el elemento en índice n//2. No modifiques la entrada. Para `window <= 0`, lanza ValueError. Devuelve un bloque Python con solo la función corregida y una breve lista de casos cubiertos.\n\n```python\ndef rolling_median(values, window):\n    if window <= 0:\n        raise ValueError('window must be positive')\n    result = []\n    for i in range(len(values)):\n        chunk = values[max(0, i - window):i]\n        ordered = sorted(chunk)\n        result.append(ordered[len(ordered) // 2])\n    return result\n```"
+    },
+    {
+      "id": "T3-long-context",
+      "title": "Recuperación y síntesis de contexto largo",
+      "weight": 15,
+      "context_file": "context_approx_32k.txt",
+      "prompt_prefix": "Lee el expediente completo y contesta solo con JSON válido. No uses conocimiento externo. Cita el ID de la fuente en cada respuesta. Documento:\n\n",
+      "prompt_suffix": "\n\nResponde con claves `caseA`, `caseB` y `caseC`: (A) cliente, serial, estado e importe del caso R-00017; (B) neto pendiente de B-00708 y la operación; (C) cantidad final del envío S-01187, fuente que prevalece y motivo de la discrepancia."
+    },
+    {
+      "id": "T4-science-data",
+      "title": "Ciencia y análisis de datos",
+      "weight": 15,
+      "prompt": "Analiza los datos sin añadir supuestos. Devuelve JSON válido con claves `media_kwh`, `mediana_kwh`, `dias_mayores_19`, `energia_j` y `unidades`.\nConsumo diario (kWh): 18, 20, 17, 25, 20. Un dispositivo opera a 12 V y 2,5 A durante 90 segundos. Calcula: media, mediana, cantidad de días con consumo estrictamente mayor que 19 kWh, y energía eléctrica en joules suponiendo valores constantes. Incluye unidades explícitas para media, mediana y energía."
+    },
+    {
+      "id": "T5-instruction-json",
+      "title": "Seguimiento de instrucciones y salida estructurada",
+      "weight": 15,
+      "prompt": "Devuelve únicamente un objeto JSON válido, sin texto ni Markdown, con exactamente las claves `items` y `count`. Filtra registros cuyo ingreso bruto (`cantidad × precio`) sea al menos 45. Ordena `items` por ingreso descendente. Cada elemento debe tener exactamente `sku`, `categoria` e `ingreso`. Redondea a dos decimales.\nRegistros: T1, té, cantidad 12, precio 4.50; C2, café, cantidad 8, precio 7.25; T3, té, cantidad 5, precio 9.00; X4, cacao, cantidad 9, precio 3.20."
+    },
+    {
+      "id": "T6-max-context-stress",
+      "title": "Estrés de contexto largo cerca del límite común",
+      "weight": 15,
+      "max_tokens": 8192,
+      "context_file": "context_stress_approx_200k.txt",
+      "prompt_prefix": "Lee este expediente extenso completo y responde únicamente con JSON válido. No uses conocimiento externo. Recupera datos dispersos al inicio, centro y final; calcula lo solicitado y cita cada ID de registro. Expediente:\n\n",
+      "prompt_suffix": "\n\nDevuelve claves `contract`, `energy`, `shipment`, `deployment`, `closeout`: (1) proveedor y neto del contrato R-00017, mostrando la resta; (2) energía en Wh y kWh del registro R-01400; (3) cantidad final y documento que prevalece en R-02700; (4) región de despliegue e ID de aprobación en R-04100; (5) checksum e ID de autoridad de R-05500. Incluye el ID de la fuente en cada objeto. No incluyas datos de otros registros."
+    }
+  ]
+}
