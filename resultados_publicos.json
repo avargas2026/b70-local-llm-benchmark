@@ -1,0 +1,245 @@
+{
+  "labels": [
+    "T1 · Matemática",
+    "T2 · Código",
+    "T3 · Contexto largo",
+    "T4 · Ciencia/datos",
+    "T5 · JSON/instrucciones",
+    "T6 · Estrés 220K"
+  ],
+  "maxpoints": [
+    20,
+    20,
+    15,
+    15,
+    15,
+    15
+  ],
+  "colors": {
+    "Mistral 5 Nano": "#55d6be",
+    "Qwen4 Q5": "#8da4ff",
+    "Muse Glimmer 1.5": "#ffb86b"
+  },
+  "models": [
+    {
+      "name": "Mistral 5 Nano",
+      "lxc": "50229",
+      "quant": "MXFP4",
+      "engine": "xe-serve 0.18.0",
+      "ctx": "262,144",
+      "score": 100,
+      "partial": false,
+      "points": [
+        20,
+        20,
+        15,
+        15,
+        15,
+        15
+      ],
+      "tests": [
+        {
+          "id": "T1-math-reasoning",
+          "prompt": 214,
+          "completion": 1533,
+          "secs": 17.289,
+          "rate": 88.667,
+          "status": 200,
+          "answer_chars": 83
+        },
+        {
+          "id": "T2-code-debug",
+          "prompt": 210,
+          "completion": 2017,
+          "secs": 24.721,
+          "rate": 81.589,
+          "status": 200,
+          "answer_chars": 552
+        },
+        {
+          "id": "T3-long-context",
+          "prompt": 46050,
+          "completion": 1402,
+          "secs": 29.016,
+          "rate": 48.318,
+          "status": 200,
+          "answer_chars": 757
+        },
+        {
+          "id": "T4-science-data",
+          "prompt": 175,
+          "completion": 592,
+          "secs": 7.247,
+          "rate": 81.684,
+          "status": 200,
+          "answer_chars": 210
+        },
+        {
+          "id": "T5-instruction-json",
+          "prompt": 188,
+          "completion": 290,
+          "secs": 3.727,
+          "rate": 77.81,
+          "status": 200,
+          "answer_chars": 161
+        },
+        {
+          "id": "T6-max-context-stress",
+          "prompt": 220207,
+          "completion": 3954,
+          "secs": 169.701,
+          "rate": 23.3,
+          "status": 200,
+          "answer_chars": 745
+        }
+      ]
+    },
+    {
+      "name": "Qwen4 Q5",
+      "lxc": "50227",
+      "quant": "Q5 mixed",
+      "engine": "Strata Control 0.1.87 · q4_lite 0.1.74 SYCL",
+      "ctx": "262,144",
+      "score": 85,
+      "partial": true,
+      "points": [
+        20,
+        20,
+        15,
+        15,
+        15,
+        null
+      ],
+      "tests": [
+        {
+          "id": "T1-math-reasoning",
+          "prompt": 240,
+          "completion": 788,
+          "secs": 7.273,
+          "rate": 108.344,
+          "status": 200,
+          "answer_chars": 329
+        },
+        {
+          "id": "T2-code-debug",
+          "prompt": 230,
+          "completion": 621,
+          "secs": 6.055,
+          "rate": 102.559,
+          "status": 200,
+          "answer_chars": 997
+        },
+        {
+          "id": "T3-long-context",
+          "prompt": 60492,
+          "completion": 699,
+          "secs": 26.219,
+          "rate": 26.66,
+          "status": 200,
+          "answer_chars": 1096
+        },
+        {
+          "id": "T4-science-data",
+          "prompt": 199,
+          "completion": 614,
+          "secs": 5.531,
+          "rate": 111.016,
+          "status": 200,
+          "answer_chars": 556
+        },
+        {
+          "id": "T5-instruction-json",
+          "prompt": 206,
+          "completion": 198,
+          "secs": 2.033,
+          "rate": 97.374,
+          "status": 200,
+          "answer_chars": 161
+        },
+        {
+          "id": "T6-max-context-stress",
+          "prompt": 290492,
+          "completion": null,
+          "secs": 0.108,
+          "rate": null,
+          "status": 400,
+          "answer_chars": null
+        }
+      ]
+    },
+    {
+      "name": "Muse Glimmer 1.5",
+      "lxc": "50230",
+      "quant": "Q6_K",
+      "engine": "llama.cpp server · versión no expuesta por API",
+      "ctx": "262,144",
+      "score": 100,
+      "partial": false,
+      "points": [
+        20,
+        20,
+        15,
+        15,
+        15,
+        15
+      ],
+      "tests": [
+        {
+          "id": "T1-math-reasoning",
+          "prompt": 356,
+          "completion": 2526,
+          "secs": 29.994,
+          "rate": 84.218,
+          "status": 200,
+          "answer_chars": 97
+        },
+        {
+          "id": "T2-code-debug",
+          "prompt": 347,
+          "completion": 1823,
+          "secs": 23.903,
+          "rate": 76.267,
+          "status": 200,
+          "answer_chars": 543
+        },
+        {
+          "id": "T3-long-context",
+          "prompt": 46185,
+          "completion": 1630,
+          "secs": 73.704,
+          "rate": 22.115,
+          "status": 200,
+          "answer_chars": 552
+        },
+        {
+          "id": "T4-science-data",
+          "prompt": 311,
+          "completion": 1917,
+          "secs": 26.631,
+          "rate": 71.983,
+          "status": 200,
+          "answer_chars": 153
+        },
+        {
+          "id": "T5-instruction-json",
+          "prompt": 324,
+          "completion": 885,
+          "secs": 9.707,
+          "rate": 91.168,
+          "status": 200,
+          "answer_chars": 161
+        },
+        {
+          "id": "T6-max-context-stress",
+          "prompt": 220342,
+          "completion": 1638,
+          "secs": 343.622,
+          "rate": 4.767,
+          "status": 200,
+          "answer_chars": 659
+        }
+      ]
+    }
+  ],
+  "suite": "local-three-models-es-v2"
+}
